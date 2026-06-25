@@ -1,4 +1,4 @@
-import { createAsyncThunk } from "@reduxjs/toolkit";
+import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import type { FilmState, SearchResult } from "../types/types";
 import axiosApi from "../axios/axiosApi";
 
@@ -17,3 +17,26 @@ export const fetchFilms = createAsyncThunk<SearchResult[], string>(
     return response.data;
   },
 );
+
+export const slice = createSlice({
+  name: "films",
+  initialState,
+  reducers: {},
+  extraReducers(builder) {
+    builder.addCase(fetchFilms.pending, (state) => {
+      state.isLoading = true;
+      state.error = null;
+    });
+    builder.addCase(fetchFilms.fulfilled, (state, action) => {
+      state.isLoading = false;
+      state.error = null;
+
+      state.items = action.payload.map((film) => film.show);
+    });
+
+    builder.addCase(fetchFilms.rejected, (state) => {
+      state.isLoading = false;
+      state.error = "Error! Failed to fetch films from API!";
+    });
+  },
+});
