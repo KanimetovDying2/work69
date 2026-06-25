@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useAppDispatch, useAppSelector } from "../hooks/hooks";
 import { fetchFilms } from "../store/showSlice";
+import { Link } from "react-router-dom";
 
 const FormFilm = () => {
   const [userQuery, setUserQuery] = useState("");
@@ -22,7 +23,9 @@ const FormFilm = () => {
         />
         <ul>
           {films.map((film) => (
-            <li key={film.id}>{film.name}</li>
+            <li key={film.id}>
+              <Link to={`/shows/${film.id}`}>{film.name}</Link>
+            </li>
           ))}
         </ul>
       </label>
